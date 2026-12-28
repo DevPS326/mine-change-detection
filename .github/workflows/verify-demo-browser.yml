@@ -1,0 +1,61 @@
+name: Verify released demo in browser
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/verify-demo-browser.yml"
+      - "scripts/verify_demo_browser.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verify-demo-browser-main
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download released model without authentication
+        run: |
+          mkdir -p artifacts
+          curl --fail --location --retry 2 https://github.com/DevPS326/mine-change-detection/releases/download/v1.0.0/model.onnx -o artifacts/model.onnx
+          test "$(stat -c %s artifacts/model.onnx)" = 101987812
+          echo "36986bfb487e9ce81aac315815a390c8d9a06ff592bf789c08ddd5790d376f22  artifacts/model.onnx" | sha256sum --check
+      - name: Install CPU serving and browser test dependencies
+        run: |
+          python -m pip install -r requirements-serve.txt httpx playwright
+          if ! command -v google-chrome >/dev/null; then
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Recheck all six validation examples and browser UI
+        run: |
+          python scripts/verify_demo.py
+          python scripts/verify_demo_browser.py
+      - name: Save actual screenshot and test evidence
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("README.md")
+          s = p.read_text()
+          marker = "### Example prediction (validation F1 0.9244)"
+          if "docs/demo-screenshot.jpg" not in s:
+              assert marker in s
+              s = s.replace(marker, "![Actual CPU demo showing the older and newer images, estimated change overlay and dataset reference mask](docs/demo-screenshot.jpg)\n\n[Browser smoke-test evidence](evidence/ui_check.json).\n\n" + marker, 1)
+              p.write_text(s)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs/demo-screenshot.jpg evidence/ui_check.json evidence/demo_check.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record verified CPU demo screenshot and browser checks"
+            git push origin HEAD:main
+          fi

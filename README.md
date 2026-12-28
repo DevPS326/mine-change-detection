@@ -76,7 +76,7 @@ Training uses ImageNet initialization; all nonempty masks plus an equal-sized fr
    ```bash
    python -m pip install -r requirements-serve.txt
    ```
-2. Download the original full-run `model.onnx` from [GitHub Releases](https://github.com/DevPS326/mine-change-detection/releases) and place it at `artifacts/model.onnx`. The matching threshold/scale card is checked in at `artifacts/model.json`. Do not use the quick-check model. Verify SHA-256: `36986bfb487e9ce81aac315815a390c8d9a06ff592bf789c08ddd5790d376f22` (101,987,812 bytes). The Kaggle log is retained as a training reference; Kaggle access is not required for the demo.
+2. Download the original full-run `model.onnx` from [direct ONNX download (v1.0.0)](https://github.com/DevPS326/mine-change-detection/releases/download/v1.0.0/model.onnx) and place it at `artifacts/model.onnx`. The matching threshold/scale card is checked in at `artifacts/model.json`. Do not use the quick-check model. Verify SHA-256: `36986bfb487e9ce81aac315815a390c8d9a06ff592bf789c08ddd5790d376f22` (101,987,812 bytes). The Kaggle log is retained as a training reference; Kaggle access is not required for the demo. See the [public release](https://github.com/DevPS326/mine-change-detection/releases/tag/v1.0.0) and [successful model transfer workflow](https://github.com/DevPS326/mine-change-detection/actions/runs/52216533932).
 3. Run:
    ```bash
    python -m uvicorn service.app:app --host 127.0.0.1 --port 8000

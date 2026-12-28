@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mine Change Detection • Satellite analysis</title>
+<style>
+:root{color-scheme:dark;--bg:#101614;--panel:#18201d;--line:#35423b;--text:#eef4ee;--muted:#a9b9ac;--green:#c0e188;--red:#fe816c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,sans-serif}main{width:min(1160px,calc(100% - 36px));margin:auto;padding:38px 0 48px}header{display:flex;justify-content:space-between;align-items:start;gap:16px;border-bottom:1px solid var(--line);padding-bottom:25px}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.045em;line-height:1.12;margin:0 0 12px}h2{font-size:19px;margin:0 0 14px}p{margin:0 0 12px;color:var(--muted)}.status{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;padding:7px 12px;font-size:12px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;background:#d6a23e}.dot.ready{background:#91d77e}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px;margin:18px 0}.input-grid,.views,.metrics{display:grid;gap:14px}.input-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}label{font-size:13px;font-weight:600;display:block;margin-bottom:8px}.control{background:#111916;color:var(--text);border:1px solid #495950;border-radius:8px;padding:11px;max-width:100%;font:inherit}input[type=file]{width:100%;font-size:13px;color:var(--muted)}input::file-selector-button{background:#293a2d;color:var(--text);border:0;border-radius:5px;padding:8px;margin-right:8px}select{width:min(100%,520px)}.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.actions>div{flex:0 1 180px}input[type=number]{width:100%}button,.download{cursor:pointer;padding:11px 17px;border-radius:9px;border:0;background:var(--green);color:#152010;font-weight:700;font:inherit;text-decoration:none;display:inline-block;min-height:44px}button{font-weight:700}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}.warning{padding:11px 13px;border-left:3px solid var(--red);color:#f6beb3;background:#2b211e;border-radius:4px;margin-top:12px}.views{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}.views.with-reference{grid-template-columns:repeat(4,minmax(0,1fr))}figure{margin:0;min-width:0}figcaption{font-size:13px;color:var(--muted);margin-top:9px;display:flex;justify-content:space-between;gap:5px}figure img,canvas{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#0b100d;border:1px solid var(--line);border-radius:10px;image-rendering:auto}.frame{display:grid;place-items:center;width:100%;aspect-ratio:1;background:#111815;border:1px dashed var(--line);border-radius:10px;color:var(--muted);text-align:center;padding:10px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0 16px}.metric{padding:15px;background:#101714;border-radius:10px;border:1px solid var(--line)}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:clamp(20px,3vw,29px);font-weight:600;color:var(--green);white-space:nowrap}.result-head,.result-tools{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}.result-tools{margin-top:18px}input[type=range]{accent-color:var(--green);width:140px}.legend{display:inline-flex;gap:7px;align-items:center;font-size:12px;color:var(--muted)}.swatch{width:12px;height:12px;background:var(--red);border-radius:3px}.limits{font-size:13px;line-height:1.6;color:var(--muted);padding:0 2px}.error{color:#ffb6a8}.fine{font-size:12px;color:var(--muted)}a{color:var(--green)}[hidden]{display:none!important}.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:490px;margin:14px 0}.preview-grid img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:6px;border:1px solid var(--line)}@media(max-width:700px){header{display:block}.status{width:max-content;margin-top:10px}.metrics{grid-template-columns:repeat(2,1fr)}.views,.views.with-reference{grid-template-columns:1fr 1fr}.input-grid{grid-template-columns:1fr}main{padding-top:22px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>What changed at this mine?</h1><p>Compare two aligned satellite images and estimate the land that changed.</p></div><span class="status" id="health"><span class="dot"></span>Checking model…</span></header>
+<section class="panel">
+<h2>Image pair</h2>
+<label for="sample">Try a validation sample</label>
+<select id="sample" class="control"><option value="">Upload my own images</option></select>
+<p class="fine" id="sampleNote" hidden></p>
+<form id="form">
+<div class="input-grid">
+<div><label for="before">Older image (before)</label><input id="before" class="control" type="file" name="before" accept="image/png,image/jpeg"></div>
+<div><label for="after">Newer image (after)</label><input id="after" class="control" type="file" name="after" accept="image/png,image/jpeg"></div>
+</div>
+<div class="preview-grid" id="inputPreview" hidden><figure><img id="previewA" alt="Older image preview"><figcaption>Older / before</figcaption></figure><figure><img id="previewB" alt="Newer image preview"><figcaption>Newer / after</figcaption></figure></div>
+<p class="fine">For custom images: same place, alignment, scale and pixel dimensions. Maximum 10 MB and 2048 px per side.</p>
+<div class="actions"><div><label for="mpp">Metres per pixel</label><input id="mpp" class="control" name="metres_per_pixel" type="number" value="1.2" min="0.01" max="30" step="0.01" required></div><button id="run" disabled>Analyze changes</button></div>
+<p class="fine" style="margin-top:10px">1.2 m/pixel matches the training imagery. For your own pair, enter the known ground sampling distance.</p>
+<p id="msg" role="status" aria-live="polite"></p>
+</form>
+</section>
+<section id="result" class="panel" hidden>
+<div class="result-head"><h2>Estimated change</h2><span class="legend"><span class="swatch"></span>Predicted change</span></div>
+<div class="metrics"><div class="metric"><small>Estimated area</small><strong id="ha">—</strong></div><div class="metric"><small>Changed share</small><strong id="pct">—</strong></div><div class="metric"><small>Decision threshold</small><strong id="threshold">—</strong></div><div class="metric"><small>CPU inference</small><strong id="latency">—</strong></div></div>
+<div class="views" id="views"><figure><img id="older" alt="Older satellite image"><figcaption>Older image</figcaption></figure><figure><img id="newer" alt="Newer satellite image"><figcaption>Newer image</figcaption></figure><figure><canvas id="overlay" aria-label="Newer image with estimated change highlighted in red" role="img"></canvas><figcaption>Change overlay <span id="size"></span></figcaption></figure><figure id="referenceFigure" hidden><img id="reference" alt="Original dataset reference change mask"><figcaption>Dataset reference mask</figcaption></figure></div>
+<p id="referenceNote" class="fine" hidden></p>
+<div class="result-tools"><div><label for="alpha">Overlay opacity</label><input id="alpha" type="range" min="0" max="100" value="62" aria-label="Overlay opacity"></div><a id="download" class="download secondary" download="estimated-change-mask.png">Download mask</a></div>
+<p class="warning">Model estimate, not a surveyed boundary or evidence of a violation. Small changes, lighting shifts and misalignment may produce errors. The mask identifies change, not its cause.</p>
+</section>
+<p class="limits">Siamese U-Net / ResNet-34 • CPU ONNX inference • Official test F1 0.686 on 30 mines. Results do not establish performance for every individual mine. <a href="https://huggingface.co/datasets/HZDR-FWGEL/MineNetCD256" target="_blank" rel="noopener">Validation samples: MineNetCD256, Yu et al.</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let sampleList=[],modelReady=false,previewURLs=[],resultURLs=[],overlayImage=null,maskPixels=null;
+const loadImage=src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('Could not load image.'));img.src=src});
+function dispose(list){list.forEach(URL.revokeObjectURL);list.length=0}
+function resetResult(){$('result').hidden=true;dispose(resultURLs);overlayImage=null;maskPixels=null}
+function selected(){return sampleList.find(s=>s.id===$('sample').value)}
+function status(text,error=false){$('msg').textContent=text;$('msg').className=error?'error':'fine'}
+function preview(){
+  dispose(previewURLs);resetResult();
+  const s=selected(),a=$('before').files[0],b=$('after').files[0];
+  const note=$('sampleNote');note.hidden=!s;
+  if(s){note.textContent=s.domain+' • validation row '+s.row+' • '+(100*s.label_changed_fraction).toFixed(2)+'% reference change'+(s.label_caveat?' • '+s.label_caveat:'')+(s.category==='selected_success'?' • Selected for illustration by measured F1.':'');$('previewA').src=s.before;$('previewB').src=s.after;$('inputPreview').hidden=false}
+  else if(a&&b){previewURLs.push(URL.createObjectURL(a),URL.createObjectURL(b));$('previewA').src=previewURLs[0];$('previewB').src=previewURLs[1];$('inputPreview').hidden=false}
+  else $('inputPreview').hidden=true;
+  $('run').disabled=!modelReady||(!s&&!(a&&b));
+}
+function renderOverlay(){
+  if(!overlayImage||!maskPixels)return;
+  const c=$('overlay'),g=c.getContext('2d',{willReadFrequently:true}),a=+$('alpha').value/100;
+  c.width=overlayImage.width;c.height=overlayImage.height;g.drawImage(overlayImage,0,0);
+  const px=g.getImageData(0,0,c.width,c.height);
+  for(let i=0;i<px.data.length;i+=4)if(maskPixels[i]>127){
+    px.data[i]=Math.round(px.data[i]*(1-a)+255*a);
+    px.data[i+1]=Math.round(px.data[i+1]*(1-a)+82*a);
+    px.data[i+2]=Math.round(px.data[i+2]*(1-a)+67*a);
+  }
+  g.putImageData(px,0,0);
+}
+async function setup(){
+  try{
+    const [h,s]=await Promise.all([fetch('/health').then(r=>r.json()),fetch('/samples/index.json').then(r=>r.json())]);
+    modelReady=h.ok;sampleList=s;
+    $('health').lastChild.textContent=h.ok?'Trained model ready':'Model unavailable';
+    $('health').firstElementChild.classList.toggle('ready',h.ok);
+    if(!h.ok)status(h.message,true);
+    for(const x of s){const option=document.createElement('option');option.value=x.id;option.textContent=x.title+(x.category==='selected_success'?'':' • '+x.domain);$('sample').append(option)}
+    if(s.length)$('sample').value=s[0].id;
+    preview();
+  }catch(e){status('Cannot connect to the inference service.',true)}
+}
+$('sample').onchange=()=>{$('before').value='';$('after').value='';$('mpp').value=1.2;preview()};
+for(const id of ['before','after'])$(id).onchange=()=>{$('sample').value='';preview()};
+$('mpp').oninput=resetResult;$('alpha').oninput=renderOverlay;
+$('form').onsubmit=async e=>{
+  e.preventDefault();resetResult();$('run').disabled=true;status('Running the trained model…');
+  try{
+    const s=selected();let a=$('before').files[0],b=$('after').files[0];
+    if(s){[a,b]=await Promise.all([fetch(s.before).then(r=>{if(!r.ok)throw new Error('Sample unavailable');return r.blob()}),fetch(s.after).then(r=>{if(!r.ok)throw new Error('Sample unavailable');return r.blob()})])}
+    if(!a||!b)throw new Error('Select both images.');
+    if(a.size>10*1024*1024||b.size>10*1024*1024)throw new Error('Each image must be no larger than 10 MB.');
+    const form=new FormData();form.append('before',a,'before.png');form.append('after',b,'after.png');form.append('metres_per_pixel',$('mpp').value);
+    const res=await fetch('/predict',{method:'POST',body:form}),j=await res.json();
+    if(!res.ok)throw new Error(typeof j.detail==='string'?j.detail:'Check the image and scale inputs.');
+    resultURLs.push(URL.createObjectURL(a),URL.createObjectURL(b));$('older').src=resultURLs[0];$('newer').src=resultURLs[1];
+    const maskData='data:image/png;base64,'+j.mask_png;
+    const [image,mask]=await Promise.all([loadImage(resultURLs[1]),loadImage(maskData)]);
+    if(mask.width!==image.width||mask.height!==image.height)throw new Error('Unexpected mask dimensions');
+    const c=$('overlay'),g=c.getContext('2d',{willReadFrequently:true});c.width=mask.width;c.height=mask.height;g.drawImage(mask,0,0);
+    maskPixels=g.getImageData(0,0,c.width,c.height).data;overlayImage=image;renderOverlay();
+    $('ha').textContent=j.changed_ha.toFixed(3)+' ha';$('pct').textContent=j.changed_percent.toFixed(2)+'%';$('threshold').textContent=j.threshold.toFixed(2);$('latency').textContent=j.milliseconds.toFixed(0)+' ms';$('size').textContent=j.width+' × '+j.height;
+    $('referenceFigure').hidden=!s;$('referenceNote').hidden=!s;$('views').classList.toggle('with-reference',!!s);
+    if(s){$('reference').src=s.label;$('referenceNote').textContent='Sample F1 against dataset reference: '+(s.sample_f1===null?'N/A (empty reference and prediction)':s.sample_f1.toFixed(3))+'. '+(s.label_caveat||'Illustrative validation example, not a population estimate.');}
+    $('download').href=maskData;$('result').hidden=false;status('Analysis complete.');$('result').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){status(err.message,true)}finally{$('run').disabled=!modelReady||(!selected()&&!($('before').files[0]&&$('after').files[0]))}
+};
+setup();
+</script>
+</body>
+</html>

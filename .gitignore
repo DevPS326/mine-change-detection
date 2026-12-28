@@ -1,0 +1,11 @@
+runs/
+data/minenetcd256/
+__pycache__/
+.pytest_cache/
+*.pt
+*.onnx
+.venv/
+*.log
+.env
+*.zip
+.DS_Store

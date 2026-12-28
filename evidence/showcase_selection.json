@@ -1,0 +1,18 @@
+{
+  "selection": "Illustrative success cases deliberately selected by measured F1 from deterministic validation candidate rows; no training, test-set inspection, or unbiased evaluation.",
+  "candidate_rows": 80,
+  "eligible": 8,
+  "scored_pairs": 8,
+  "selected": [
+    {
+      "row": 2364,
+      "mine": "SouthAfrica_05",
+      "f1": 0.9244
+    },
+    {
+      "row": 4302,
+      "mine": "SouthAfrica_11",
+      "f1": 0.8859
+    }
+  ]
+}

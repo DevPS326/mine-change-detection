@@ -1,0 +1,7 @@
+# Validation examples
+
+All images are from HZDR-FWGEL/MineNetCD256 (default config, val split, Chile_01, SouthAfrica_05 and SouthAfrica_11), data authors Yu et al., IEEE TGRS 2024. Dataset publication: https://rodare.hzdr.de/record/3251 ; dataset viewer: https://huggingface.co/datasets/HZDR-FWGEL/MineNetCD256/viewer/default/val .
+
+Rows 0, 56, 8 and 16 were chosen from a predetermined set of 14 rows based only on labelled changed fraction, not the model prediction, to illustrate no change, very small change, substantial change and a large-change case. They are examples from a single validation mine, not independent evidence of generalization. PNGs were decoded/re-encoded; no content edits. imageA is before and imageB after, following training data order. Labels are reference masks rather than definitive truth. The dataset was retrieved on 28 December 2026 from the public dataset viewer; data revision observed: 73c771bda9e5c5a1aed755077b1e61596e613161.
+
+The two added success cases (rows 2364 and 4302) were intentionally selected by measured ONNX F1 from 80 deterministic candidate validation rows, eight of which met the label-fraction eligibility filter. See [selection record](../../evidence/showcase_selection.json). They are examples, not an unbiased accuracy estimate. The substantial-change case retains the original mask despite a possible reference annotation omission in the right-hand block; no relabeling was performed.

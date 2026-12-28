@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "command": "OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 python -m pytest -q",
+  "passed": 19,
+  "failed": 0,
+  "warnings": 5,
+  "duration_seconds": 80.93,
+  "scope": "Original synthetic unit/integration suite; not new training result. The separately supplied trained ONNX model was checked via scripts/verify_demo.py.",
+  "python": "3.12.16",
+  "torch": "2.16.0+cpu",
+  "torchvision": "0.29.2+cpu",
+  "onnxruntime": "1.32.0"
+}

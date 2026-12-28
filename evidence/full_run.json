@@ -1,0 +1,81 @@
+{
+  "source": "https://www.kaggle.com/code/devpratapsingh326/notebookf6bdc11cd0/log?scriptVersionId=388767656",
+  "note": "Transcribed from the completed full-run log; not a new training run. Do not confuse with the earlier quick check.",
+  "kaggle_version": 388767656,
+  "training": {
+    "epochs": 20,
+    "selected_epoch": 14,
+    "validation_f1": 0.7144,
+    "threshold": 0.38,
+    "encoder": "resnet34"
+  },
+  "data": {
+    "train": {
+      "mines": 60,
+      "patches": 47743
+    },
+    "val": {
+      "mines": 10,
+      "patches": 4613
+    },
+    "test": {
+      "mines": 30,
+      "patches": 19355,
+      "changed_pixels_percent": 12.6
+    },
+    "matches_manifest": true,
+    "overlapping_mines": 0,
+    "unique_identical_train_test_image_hashes": 2,
+    "test_patches_with_identical_train_images": 1
+  },
+  "test_metrics": {
+    "always_changed": {
+      "f1": 0.2239,
+      "iou": 0.126
+    },
+    "image_difference": {
+      "f1": 0.273,
+      "iou": 0.1581
+    },
+    "pixel_trees": {
+      "f1": 0.3222,
+      "iou": 0.192
+    },
+    "siamese_unet": {
+      "f1": 0.6862,
+      "iou": 0.5223,
+      "precision": 0.6451,
+      "recall": 0.7329,
+      "accuracy": 0.9155,
+      "median_mine_f1": 0.7185,
+      "median_abs_area_error_percent": 18.4,
+      "false_alarm_patches_percent": 15.92,
+      "mine_bootstrap_f1_95_range": [
+        0.6388,
+        0.7282
+      ]
+    }
+  },
+  "validation_slices_f1": {
+    "under_5_percent_change": 0.1325,
+    "5_to_25_percent_change": 0.5222,
+    "25_to_60_percent_change": 0.6946,
+    "over_60_percent_change": 0.8624,
+    "small_colour_shift": 0.7511,
+    "large_colour_shift": 0.6734
+  },
+  "test_case_india_06": {
+    "f1": 0.53,
+    "labelled_area_ha": 1119.807,
+    "predicted_area_ha": 1889.519,
+    "area_error_percent": 68.736
+  },
+  "export": {
+    "largest_score_gap_pytorch_vs_onnx": 0.007431328296661377,
+    "patches_compared": 16,
+    "cpu_ms_per_patch_median": 126.1,
+    "model_mb_decimal": 102.0,
+    "onnx_sha256": "36986bfb487e9ce81aac315815a390c8d9a06ff592bf789c08ddd5790d376f22"
+  },
+  "audit_status": "The inference-only checkpoint audit completed; original validation F1 reproduced exactly. See audit_summary.json for the author's console-log summary and provenance."
+}

@@ -1,0 +1,16 @@
+torch
+torchvision
+numpy
+pandas
+pyarrow
+opencv-python-headless
+scikit-learn
+matplotlib
+huggingface_hub
+onnx
+onnxruntime
+onnxscript
+nbformat
+pytest
+httpx
+-r requirements-serve.txt

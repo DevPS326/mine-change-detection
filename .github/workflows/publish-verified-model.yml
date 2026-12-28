@@ -1,0 +1,56 @@
+name: Publish verified model asset
+
+on:
+  workflow_dispatch:
+    inputs:
+      drive_file_id:
+        description: "Publicly downloadable Google Drive file ID for the original model"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MODEL_SHA256: 36986bfb487e9ce81aac315815a390c8d9a06ff592bf789c08ddd5790d376f22
+      MODEL_BYTES: '101987812'
+      RELEASE_ID: '500297703'
+      GH_TOKEN: ${{ github.token }}
+      DRIVE_FILE_ID: ${{ inputs.drive_file_id }}
+    steps:
+      - name: Download and verify original ONNX
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$DRIVE_FILE_ID" =~ ^[A-Za-z0-9_-]+$ ]]
+          mkdir -p artifacts
+          curl --fail --location --retry 2 --max-time 240 --get \
+            --data-urlencode "id=$DRIVE_FILE_ID" \
+            --data-urlencode "export=download" --data-urlencode "confirm=t" \
+            https://drive.usercontent.google.com/download \
+            --output artifacts/model.onnx
+          if [ "$(stat -c %s artifacts/model.onnx)" != "$MODEL_BYTES" ]; then
+            python -m pip install --disable-pip-version-check gdown
+            gdown "https://drive.google.com/uc?id=$DRIVE_FILE_ID" -O artifacts/model.onnx
+          fi
+          test "$(stat -c %s artifacts/model.onnx)" = "$MODEL_BYTES"
+          printf '%s  artifacts/model.onnx\n' "$MODEL_SHA256" | sha256sum --check
+      - name: Upload verified model to draft and publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          release="$(gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID")"
+          jq -e '.draft == true and .tag_name == "v1.0.0" and .target_commitish == "main" and (.assets | length == 0)' <<<"$release" >/dev/null
+          asset="$(curl --fail-with-body --retry 2 --request POST \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "Accept: application/vnd.github+json" \
+            --header "Content-Type: application/octet-stream" \
+            --data-binary @artifacts/model.onnx \
+            "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets?name=model.onnx")"
+          jq -e --argjson size "$MODEL_BYTES" --arg sha "sha256:$MODEL_SHA256" \
+            '.name == "model.onnx" and .size == $size and .state == "uploaded" and .digest == $sha' <<<"$asset" >/dev/null
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" -F draft=false --jq '{tag_name, draft, html_url, assets: [.assets[] | {name, size, digest}]}'

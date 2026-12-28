@@ -6,7 +6,7 @@ This is a research prototype for prioritizing manual environmental inspection â€
 
 ![Actual CPU demo showing the older and newer images, estimated change overlay and dataset reference mask](docs/demo-screenshot.jpg)
 
-[Browser smoke-test evidence](evidence/ui_check.json).
+[Browser smoke-test evidence](evidence/ui_check.json) Â· [Successful public-download and browser verification workflow](https://github.com/DevPS326/mine-change-detection/actions/runs/52216782934).
 
 ### Example prediction (validation F1 0.9244)
 
@@ -49,7 +49,7 @@ The inference-only audit reloaded the original best ResNet-34 checkpoint, used n
 
 The same-date screen passed, but the temporal-symmetry screen failed. The test score remains on the original official split; it has not been recomputed after deduplication. The audit generated 50 validation cases for manual review; it did not establish a dataset-wide label error rate.
 
-Evidence: [completed audit summary](evidence/audit_summary.json) (transcription of the original completed console log, not an extracted archive) and [reproducible audit notebook](mine-change-detection-audit-v2.ipynb).
+Evidence: [completed audit summary](evidence/audit_summary.json), [machine-printed JSON captured directly from the completed Kaggle audit cell](evidence/audit_console_capture.json), [raw visible console output](evidence/audit_console_output.txt), and [reproducible audit notebook](mine-change-detection-audit-v2.ipynb). The raw output is captured from the completed notebook; the original `audit-evidence.zip` was not available to extract.
 
 ## Architecture and evaluation
 

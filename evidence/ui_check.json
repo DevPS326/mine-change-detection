@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "scope": "Browser smoke test of the actual released ONNX model, following the separate six-example API verification.",
+  "browser": "Chromium headless",
+  "checks": [
+    "model readiness",
+    "success selected at startup",
+    "real CPU inference",
+    "reference mask loaded",
+    "256x256 overlay",
+    "downloadable PNG mask",
+    "failure and reference caveat",
+    "no JavaScript page errors"
+  ],
+  "success_note": "Sample F1 against dataset reference: 0.924. Illustrative validation example, not a population estimate.",
+  "failure_note": "Sample F1 against dataset reference: 0.169. The right-hand block visibly differs between dates but is not marked in the dataset reference mask. Possible annotation omission; not adjudicated. The original reference is retained.",
+  "screenshot": "docs/demo-screenshot.jpg"
+}

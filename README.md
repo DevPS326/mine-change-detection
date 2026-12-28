@@ -4,6 +4,10 @@ Pixel-level land-change segmentation from two co-registered satellite images of 
 
 This is a research prototype for prioritizing manual environmental inspection — not proof of illegal activity, vegetation loss, or a measured regulatory boundary.
 
+![Actual CPU demo showing the older and newer images, estimated change overlay and dataset reference mask](docs/demo-screenshot.jpg)
+
+[Browser smoke-test evidence](evidence/ui_check.json).
+
 ### Example prediction (validation F1 0.9244)
 
 | Older image | Newer image | Model mask | Dataset reference |

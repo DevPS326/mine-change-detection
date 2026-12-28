@@ -29,7 +29,7 @@
       "swap_mean_abs_probability_difference": 0.045861,
       "same_before_positive_percent": 0.0,
       "same_after_positive_percent": 0.0,
-      "forward_api_ms": 238.3
+      "forward_api_ms": 106.3
     },
     {
       "id": "success-southafrica-11-4302",
@@ -44,7 +44,7 @@
       "swap_mean_abs_probability_difference": 0.222578,
       "same_before_positive_percent": 0.0,
       "same_after_positive_percent": 0.0,
-      "forward_api_ms": 241.8
+      "forward_api_ms": 85.3
     },
     {
       "id": "unchanged",
@@ -59,7 +59,7 @@
       "swap_mean_abs_probability_difference": 0.000277,
       "same_before_positive_percent": 0.0,
       "same_after_positive_percent": 0.0,
-      "forward_api_ms": 167.6
+      "forward_api_ms": 82.5
     },
     {
       "id": "small-change",
@@ -74,7 +74,7 @@
       "swap_mean_abs_probability_difference": 0.053189,
       "same_before_positive_percent": 0.0,
       "same_after_positive_percent": 0.0,
-      "forward_api_ms": 239.7
+      "forward_api_ms": 83.8
     },
     {
       "id": "substantial-change",
@@ -89,7 +89,7 @@
       "swap_mean_abs_probability_difference": 0.218215,
       "same_before_positive_percent": 0.0,
       "same_after_positive_percent": 0.0,
-      "forward_api_ms": 215.7
+      "forward_api_ms": 85.8
     },
     {
       "id": "large-change",
@@ -104,7 +104,7 @@
       "swap_mean_abs_probability_difference": 0.44,
       "same_before_positive_percent": 0.0,
       "same_after_positive_percent": 0.0,
-      "forward_api_ms": 186.2
+      "forward_api_ms": 82.9
     }
   ]
 }

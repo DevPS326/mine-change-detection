@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   actual-onnx:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -23,6 +23,8 @@ jobs:
           trap 'kill $!' EXIT
           cd web-demo
           npm run smoke
+      - name: Verify public production URL
+        run: cd web-demo && DEMO_URL=https://mine-change-detection.vercel.app npm run smoke
       - uses: actions/upload-artifact@v4
         with:
           name: browser-demo

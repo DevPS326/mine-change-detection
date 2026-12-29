@@ -1,0 +1,1 @@
+{"framework":null,"installCommand":"npm --prefix web-demo install --omit=dev --no-fund --no-audit","buildCommand":"npm --prefix web-demo run build","outputDirectory":"web-demo/dist","headers":[{"source":"/model/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]}]}

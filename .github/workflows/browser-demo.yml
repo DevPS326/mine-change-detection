@@ -1,0 +1,29 @@
+name: Browser ONNX demo
+on:
+  push:
+    branches: [main]
+    paths: ['web-demo/**','.github/workflows/browser-demo.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-onnx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm --prefix web-demo install --no-fund --no-audit
+      - run: npm --prefix web-demo run build
+      - run: cd web-demo && npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 --directory web-demo/dist > /tmp/demo-server.log 2>&1 &
+          trap 'kill $!' EXIT
+          cd web-demo
+          npm run smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-demo
+          path: web-demo/browser-demo.png

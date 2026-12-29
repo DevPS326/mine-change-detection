@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-29",
+  "sourceCommit": "d14753bd359da6eff50ddb9480293b80a75aee81",
+  "deploymentId": "dpl_BzsdAWXZmaGqvvZCs5HPk7fwbEzk",
+  "url": "https://mine-change-detection.vercel.app/",
+  "workflowRun": 52450345428,
+  "modelSha256": "36986bfb487e9ce81aac315815a390c8d9a06ff592bf789c08ddd5790d376f22",
+  "checks": [
+    "local built-site browser",
+    "public production URL"
+  ],
+  "selectedExample": {
+    "changedPixels": 10530,
+    "f1": 0.9244
+  },
+  "unchangedControl": {
+    "changedPixels": 0
+  },
+  "errors": [],
+  "limitation": "Two validation smoke checks; not a new dataset-level benchmark; browser inputs fixed at 256x256."
+}

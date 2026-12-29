@@ -2,6 +2,8 @@
 
 Pixel-level land-change segmentation from two co-registered satellite images of a mine. A Siamese U-Net with a shared ResNet-34 encoder predicts a change mask; a CPU ONNX Runtime/FastAPI demo overlays it on the newer image and estimates the changed area.
 
+[Live browser demo](https://mine-change-detection.vercel.app/) — runs the original SHA-256-verified ONNX model in the visitor's browser, with no inference API or key. Supports six validation samples and uploaded aligned 256 × 256 pairs. The initial model download is about 102 MB. [Hosted browser smoke test (local + production HTTPS)](https://github.com/DevPS326/mine-change-detection/actions/runs/52450345428): selected validation example F1 0.9244 (10,530 changed pixels), unchanged control 0 changed pixels, no page errors. See [browser verification evidence](evidence/browser_web_check.json). The browser version is distinct from the local FastAPI tiled-image demo.
+
 This is a research prototype for prioritizing manual environmental inspection — not proof of illegal activity, vegetation loss, or a measured regulatory boundary.
 
 ![Actual CPU demo showing the older and newer images, estimated change overlay and dataset reference mask](docs/demo-screenshot.jpg)
